@@ -1,0 +1,162 @@
+﻿<Window x:Class="EduAdminSystem.Views.ScheduleEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление занятия в расписание" 
+        Height="600" 
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" 
+                   Text="Добавление занятия" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Предмет -->
+                <TextBlock Text="Предмет*:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtSubject" 
+                        Height="30" 
+                        Margin="0,0,0,15"/>
+
+                <!-- Группа -->
+                <TextBlock Text="Группа*:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbGroup" 
+                         Height="30" 
+                         DisplayMemberPath="Name"
+                         Margin="0,0,0,15"/>
+
+                <!-- Преподаватель -->
+                <TextBlock Text="Преподаватель*:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbTeacher" 
+                         Height="30" 
+                         DisplayMemberPath="FullName"
+                         Margin="0,0,0,15"/>
+
+                <!-- Аудитория -->
+                <TextBlock Text="Аудитория*:" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtRoom" 
+                        Height="30" 
+                        Margin="0,0,0,15"/>
+
+                <!-- День недели -->
+                <TextBlock Text="День недели*:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbDayOfWeek" 
+                         Height="30" 
+                         Margin="0,0,0,15">
+                    <ComboBoxItem Content="Понедельник" Tag="1"/>
+                    <ComboBoxItem Content="Вторник" Tag="2"/>
+                    <ComboBoxItem Content="Среда" Tag="3"/>
+                    <ComboBoxItem Content="Четверг" Tag="4"/>
+                    <ComboBoxItem Content="Пятница" Tag="5"/>
+                    <ComboBoxItem Content="Суббота" Tag="6"/>
+                </ComboBox>
+
+                <!-- Время начала -->
+                <TextBlock Text="Время начала*:" Margin="0,0,0,5"/>
+                <Grid Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtStartHour" 
+                            Grid.Column="0" 
+                            Width="40" 
+                            Height="30"
+                            Text="09"/>
+                    <TextBlock Grid.Column="1" 
+                              Text=" : " 
+                              HorizontalAlignment="Center"/>
+                    <TextBox x:Name="txtStartMinute" 
+                            Grid.Column="2" 
+                            Width="40" 
+                            Height="30"
+                            Text="00"/>
+                </Grid>
+
+                <!-- Время окончания -->
+                <TextBlock Text="Время окончания*:" Margin="0,0,0,5"/>
+                <Grid Margin="0,0,0,20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="txtEndHour" 
+                            Grid.Column="0" 
+                            Width="40" 
+                            Height="30"
+                            Text="10"/>
+                    <TextBlock Grid.Column="1" 
+                              Text=" : " 
+                              HorizontalAlignment="Center"/>
+                    <TextBox x:Name="txtEndMinute" 
+                            Grid.Column="2" 
+                            Width="40" 
+                            Height="30"
+                            Text="30"/>
+                </Grid>
+
+                <!-- Статус -->
+                <TextBlock Text="Статус:" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbStatus" 
+                         Height="30" 
+                         Margin="0,0,0,20">
+                    <ComboBoxItem Content="Запланировано" Tag="Planned" IsSelected="True"/>
+                    <ComboBoxItem Content="Проведено" Tag="Completed"/>
+                    <ComboBoxItem Content="Отменено" Tag="Cancelled"/>
+                </ComboBox>
+
+                <TextBlock Text="* — обязательные поля" 
+                          FontStyle="Italic" 
+                          Foreground="Gray"
+                          Margin="0,0,0,10"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Center">
+            <Button x:Name="btnSave" 
+                   Content="Сохранить" 
+                   Width="100" 
+                   Height="35" 
+                   Click="BtnSave_Click"
+                   Margin="0,0,10,0"
+                   Background="#0078D4"
+                   Foreground="White"
+                   FontWeight="Bold"/>
+
+            <Button Content="Отмена" 
+                   Width="80" 
+                   Height="35" 
+                   Click="BtnCancel_Click"
+                   Background="Transparent"
+                   BorderBrush="#0078D4"
+                   Foreground="#0078D4"/>
+        </StackPanel>
+
+        <!-- Сообщение об ошибке -->
+        <TextBlock x:Name="txtMessage" 
+                  Grid.Row="1" 
+                  Grid.RowSpan="2"
+                  VerticalAlignment="Bottom"
+                  Foreground="Red" 
+                  Margin="0,0,0,50"
+                  TextWrapping="Wrap"
+                  HorizontalAlignment="Center"
+                  Visibility="Collapsed"/>
+    </Grid>
+</Window>

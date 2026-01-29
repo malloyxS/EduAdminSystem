@@ -1,0 +1,209 @@
+﻿<Page x:Class="EduAdminSystem.Views.SchedulePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Расписание"
+      Background="#f0f8ff">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="#2196F3" Padding="15">
+            <StackPanel>
+                <TextBlock Text="РАСПИСАНИЕ ЗАНЯТИЙ" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Name="ScheduleInfoText" 
+                           Text="Управление расписанием занятий" 
+                           FontSize="14" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Панель управления -->
+        <Border Grid.Row="1" 
+                Background="White" 
+                Padding="10" 
+                Margin="10,10,10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Фильтры -->
+                <StackPanel Grid.Column="0" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <TextBlock Text="Группа:" 
+                               Margin="0,0,10,0" 
+                               VerticalAlignment="Center"/>
+                    <ComboBox Name="GroupFilter" 
+                              Width="150"
+                              DisplayMemberPath="Name">
+                        <!-- Заполнится из кода -->
+                    </ComboBox>
+
+                    <TextBlock Text="День недели:" 
+                               Margin="20,0,10,0" 
+                               VerticalAlignment="Center"/>
+                    <ComboBox Name="DayFilter" 
+                              Width="120">
+                        <ComboBoxItem Content="Все дни" IsSelected="True"/>
+                        <ComboBoxItem Content="Понедельник" Tag="1"/>
+                        <ComboBoxItem Content="Вторник" Tag="2"/>
+                        <ComboBoxItem Content="Среда" Tag="3"/>
+                        <ComboBoxItem Content="Четверг" Tag="4"/>
+                        <ComboBoxItem Content="Пятница" Tag="5"/>
+                        <ComboBoxItem Content="Суббота" Tag="6"/>
+                        <ComboBoxItem Content="Воскресенье" Tag="7"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Кнопки действий -->
+                <StackPanel Grid.Column="2" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <Button Name="BtnAddSchedule" 
+                            Content="➕ Добавить" 
+                            Width="100" 
+                            Margin="5" 
+                            Click="BtnAddSchedule_Click"/>
+                    <Button Name="BtnEditSchedule" 
+                            Content="✏️ Редактировать" 
+                            Width="120" 
+                            Margin="5" 
+                            Click="BtnEditSchedule_Click"/>
+                    <Button Name="BtnDeleteSchedule" 
+                            Content="🗑️ Удалить" 
+                            Width="100" 
+                            Margin="5" 
+                            Click="BtnDeleteSchedule_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Таблица расписания -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                Margin="10" 
+                CornerRadius="5" 
+                BorderBrush="#e0e0e0" 
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- DataGrid с расписанием -->
+                <DataGrid Grid.Row="0" 
+                          Name="ScheduleDataGrid" 
+                          AutoGenerateColumns="False" 
+                          IsReadOnly="True"
+                          SelectionMode="Single"
+                          SelectionChanged="ScheduleDataGrid_SelectionChanged"
+                          HeadersVisibility="Column"
+                          Background="White"
+                          RowBackground="White"
+                          AlternatingRowBackground="#f9f9f9"
+                          Margin="10">
+                    <DataGrid.Columns>
+                        <!-- День недели как число -->
+                        <DataGridTextColumn Header="День недели" 
+                                            Binding="{Binding DayOfWeek}" 
+                                            Width="100"/>
+
+                        <!-- Время начала и конца -->
+                        <DataGridTextColumn Header="Начало" 
+                                            Binding="{Binding StartTime, StringFormat=hh\\:mm}" 
+                                            Width="80"/>
+
+                        <DataGridTextColumn Header="Конец" 
+                                            Binding="{Binding EndTime, StringFormat=hh\\:mm}" 
+                                            Width="80"/>
+
+                        <!-- Группа (через навигационное свойство) -->
+                        <DataGridTextColumn Header="Группа" 
+                                            Binding="{Binding Group.Name}" 
+                                            Width="120"/>
+
+                        <!-- Предмет и аудитория -->
+                        <DataGridTextColumn Header="Предмет" 
+                                            Binding="{Binding Subject}" 
+                                            Width="150"/>
+
+                        <DataGridTextColumn Header="Аудитория" 
+                                            Binding="{Binding Room}" 
+                                            Width="80"/>
+
+                        <!-- Преподаватель (через навигационное свойство) -->
+                        <DataGridTextColumn Header="Преподаватель" 
+                                            Binding="{Binding Teacher.FullName}" 
+                                            Width="150"/>
+
+                        <!-- Статус -->
+                        <DataGridTextColumn Header="Статус" 
+                                            Binding="{Binding Status}" 
+                                            Width="80"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <!-- Статистика -->
+                <Border Grid.Row="1" 
+                        Background="#E3F2FD" 
+                        Padding="10">
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center">
+                        <TextBlock Text="Всего занятий: " 
+                                   FontWeight="Bold"/>
+                        <TextBlock Name="TotalLessonsText" 
+                                   Text="0" 
+                                   Margin="5,0,20,0"/>
+                        <TextBlock Text="Занятий сегодня: " 
+                                   FontWeight="Bold"/>
+                        <TextBlock Name="TodayLessonsText" 
+                                   Text="0" 
+                                   Margin="5,0,20,0"/>
+                        <TextBlock Text="Выбрано: " 
+                                   FontWeight="Bold"/>
+                        <TextBlock Name="SelectedLessonsText" 
+                                   Text="0" 
+                                   Margin="5,0,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Подвал -->
+        <Border Grid.Row="3" 
+                Background="#E3F2FD" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center">
+                <TextBlock Text="Статус: " 
+                           FontWeight="Bold"/>
+                <TextBlock Name="StatusText" 
+                           Text="Готово" 
+                           Margin="5,0,0,0"/>
+                <TextBlock Text=" • " 
+                           Margin="10,0,10,0"/>
+                <TextBlock Name="LastUpdateText" 
+                           Text="Обновлено: --:--:--"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

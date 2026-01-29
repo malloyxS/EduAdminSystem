@@ -1,0 +1,29 @@
+﻿<Page x:Class="EduAdminSystem.Views.GroupsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Группы">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Группы" FontSize="28" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <DataGrid Grid.Row="1" x:Name="GroupsDataGrid" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,0,0,20">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Направление" Binding="{Binding Direction}" Width="*"/>
+                <DataGridTextColumn Header="Преподаватель" Binding="{Binding Teacher.FullName}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal">
+            <Button Content="Обновить" Width="140" Margin="0,0,10,0" Click="Refresh_Click"/>
+            <Button Content="Добавить" Width="140" Click="AddGroup_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

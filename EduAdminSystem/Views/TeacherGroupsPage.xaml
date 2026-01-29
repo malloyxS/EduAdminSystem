@@ -1,0 +1,206 @@
+﻿<Page x:Class="EduAdminSystem.Views.TeacherGroupsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Мои группы"
+      Background="#f8f9fa">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Шапка -->
+        <Border Grid.Row="0" Background="#4CAF50" Padding="15">
+            <StackPanel>
+                <TextBlock Text="МОИ ГРУППЫ" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Name="TeacherNameText" 
+                           Text="Преподаватель: Загрузка..." 
+                           FontSize="14" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1" Margin="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель - список групп -->
+            <Border Grid.Column="0" 
+                    Background="White" 
+                    CornerRadius="5" 
+                    BorderBrush="#e0e0e0" 
+                    BorderThickness="1"
+                    Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#E8F5E9">
+                        <StackPanel Margin="10">
+                            <TextBlock Text="Список групп" 
+                                       FontWeight="Bold" 
+                                       FontSize="16"/>
+                            <TextBlock Name="GroupsCountText" 
+                                       Text="Всего групп: 0" 
+                                       FontSize="12" 
+                                       Foreground="#666"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ListView Grid.Row="1" 
+                              Name="GroupsListView" 
+                              SelectionChanged="GroupsListView_SelectionChanged">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#F5F5F5" 
+                                        CornerRadius="3" 
+                                        Margin="2">
+                                    <StackPanel Margin="10">
+                                        <TextBlock Text="{Binding Name}" 
+                                                   FontWeight="Bold" 
+                                                   FontSize="14"/>
+                                        <TextBlock Text="{Binding Direction}" 
+                                                   FontSize="12" 
+                                                   Foreground="#666"/>
+                                        <TextBlock Text="{Binding StudentsCount, StringFormat='Студентов: {0}'}" 
+                                                   FontSize="11" 
+                                                   Foreground="#888"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Правая панель - детали группы -->
+            <Border Grid.Column="1" 
+                    Background="White" 
+                    CornerRadius="5" 
+                    BorderBrush="#e0e0e0" 
+                    BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Информация о выбранной группе -->
+                    <Border Grid.Row="0" Background="#E3F2FD">
+                        <StackPanel Margin="15">
+                            <TextBlock Name="SelectedGroupName" 
+                                       Text="Выберите группу" 
+                                       FontSize="18" 
+                                       FontWeight="Bold"/>
+                            <TextBlock Name="SelectedGroupInfo" 
+                                       Text="Для просмотра деталей выберите группу из списка" 
+                                       FontSize="13" 
+                                       Foreground="#666"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Список студентов группы -->
+                    <Grid Grid.Row="1" Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" 
+                                   Text="Студенты группы:" 
+                                   FontWeight="Bold" 
+                                   Margin="0,0,0,10"/>
+
+                        <DataGrid Grid.Row="1" 
+                                  Name="StudentsDataGrid" 
+                                  AutoGenerateColumns="False" 
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  Background="White">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Фамилия" 
+                                                    Binding="{Binding Surname}" 
+                                                    Width="120"/>
+                                <DataGridTextColumn Header="Имя" 
+                                                    Binding="{Binding FirstName}" 
+                                                    Width="100"/>
+                                <DataGridTextColumn Header="Отчество" 
+                                                    Binding="{Binding Patronymic}" 
+                                                    Width="120"/>
+                                <DataGridTextColumn Header="Дата рождения" 
+                                                    Binding="{Binding BirthDate, StringFormat='dd.MM.yyyy'}" 
+                                                    Width="110"/>
+                                <DataGridTextColumn Header="Телефон" 
+                                                    Binding="{Binding Phone}" 
+                                                    Width="120"/>
+                                <DataGridTextColumn Header="Средний балл" 
+                                                    Binding="{Binding AverageGrade, StringFormat='{}{0:N2}'}" 
+                                                    Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+
+                    <!-- Кнопки действий -->
+                    <StackPanel Grid.Row="2" 
+                                Orientation="Horizontal" 
+                                HorizontalAlignment="Right" 
+                                Margin="10">
+                        <Button Name="BtnExportStudents" 
+                                Content="📄 Экспорт списка" 
+                                Width="140" 
+                                Height="35" 
+                                Margin="5" 
+                                Click="BtnExportStudents_Click"/>
+                        <Button Name="BtnPrintSchedule" 
+                                Content="🖨️ Расписание группы" 
+                                Width="150" 
+                                Height="35" 
+                                Margin="5" 
+                                Click="BtnPrintSchedule_Click"/>
+                        <Button Name="BtnViewAttendance" 
+                                Content="📊 Посещаемость" 
+                                Width="130" 
+                                Height="35" 
+                                Margin="5" 
+                                Click="BtnViewAttendance_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Подвал -->
+        <Border Grid.Row="2" 
+                Background="#E8F5E9" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center">
+                <TextBlock Text="Статус: " 
+                           FontWeight="Bold"/>
+                <TextBlock Name="StatusText" 
+                           Text="Готово" 
+                           Margin="5,0,0,0"/>
+                <TextBlock Text=" • " 
+                           Margin="10,0,10,0"/>
+                <TextBlock Name="LastUpdateText" 
+                           Text="Обновлено: --:--:--"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
